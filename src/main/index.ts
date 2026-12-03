@@ -23,6 +23,7 @@ function applyLanguage(pref: LanguagePref = 'system'): void {
 }
 import { connectData, currentModel, dataClient } from './data';
 import { account, authToken, cancelSignIn, checkServer, finishSignIn, forgetSession, loadSession, onSessionChange, sessionUnreadable, signIn, signOut } from './session';
+import { pultCall, pultClear, pultSave, pultStatus } from './pult';
 import { answerConnect, cancelConnect, connectConvex } from './convexConnect';
 import { deploymentForKey, setUpDeployment } from './deploySetup';
 import { pairDevice } from './pairing';
@@ -412,6 +413,11 @@ ipcHandle('setup:deploy', (e, input: { url: string; key: string }) =>
   }),
 );
 ipcHandle('auth:signOut', () => signOut());
+// FORK: «Пульт» for the Agents tab (pult.ts); the token never comes back to the window.
+ipcHandle('pult:status', () => pultStatus());
+ipcHandle('pult:save', (_e, url: string, token: string) => pultSave(String(url), String(token)));
+ipcHandle('pult:clear', () => pultClear());
+ipcHandle('pult:call', (_e, tool: string, args: Record<string, unknown>) => pultCall(String(tool), args && typeof args === 'object' ? args : {}));
 // Pairing starts here, never in a window: the person says yes first, and the code comes back without the refresh token.
 ipcHandle('pairing:start', (e) => (e.sender.session === storageOf(activePartition()) ? pairDevice(BrowserWindow.fromWebContents(e.sender)) : Promise.resolve(null)));
 ipcHandle('accounts:switch', (_e, id: string) => moveAccount(() => typeof id === 'string' && switchAccount(id)));

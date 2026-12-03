@@ -109,6 +109,17 @@ export interface FlightRoom { min: number; want: number }
 /** The computer the app runs on; 'web' is the renderer in a plain browser (pnpm dev:web). */
 export type OS = 'mac' | 'windows' | 'linux' | 'web';
 
+/** FORK: «Пульт» for the Agents tab. The address and token live in this app's own settings; the token never comes back. */
+export interface PultBridge {
+  /** The saved server's address, or null when none is saved. */
+  status(): Promise<{ url: string } | null>;
+  /** Saves the address and token; answers why not, or null. */
+  save(url: string, token: string): Promise<string | null>;
+  clear(): Promise<void>;
+  /** One tool call; `status` 401 means the server did not accept the token. */
+  call(tool: string, args: Record<string, unknown>): Promise<{ ok: true; value: unknown } | { ok: false; error: string; status: number }>;
+}
+
 export interface YojiBridge {
   readonly isMac: boolean;
   readonly os: OS;
@@ -172,6 +183,8 @@ export interface YojiBridge {
   cancelSignIn(): Promise<void>;
   /** Asks the deployment at url whether yoji is on it and whether it has an owner yet, without saving anything. */
   checkServer(url: string): Promise<ServerCheck>;
+  /** FORK: «Пульт» for the Agents tab. The token stays in the main process. */
+  pult: PultBridge;
   /**
    * Puts yoji on the Convex deployment at url with a deploy key from its dashboard (or a self-hosted backend's admin key)
    * and signs this computer in as its owner. The key is used for this setup only and never saved. Answers null once

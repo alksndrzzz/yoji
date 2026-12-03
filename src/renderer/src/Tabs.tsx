@@ -126,6 +126,7 @@ export function Tabs({ onNavigate, documents = [], chats = [], shortcutsEnabled 
     { route: { kind: 'inbox' }, title: t('tasks.place.inbox'), icon: inboxIcon },
     { route: { kind: 'tasks' }, title: t('tasks.title'), icon: I.list },
     { route: { kind: 'agents' }, title: t('tasks.place.agents'), icon: <GridIcon size={14} /> },
+    { route: { kind: 'factory' }, title: 'Агенты фабрики', icon: <GridIcon size={14} /> },
     { route: { kind: 'cal' }, title: t('tasks.place.calendar'), icon: I.cal },
     { route: { kind: 'documents' }, title: t('tasks.place.documents'), icon: documentIcon },
     { route: { kind: 'settings' }, title: t('settings.title'), icon: I.gear },

@@ -107,7 +107,7 @@ export type { DateFilter, Filters, Grouping, Layout, Ordering } from '../../shar
 export { NO_FILTERS };
 
 export interface UI {
-  page: 'tasks' | 'cal' | 'documents' | 'inbox' | 'agents' | 'task' | 'settings' | 'chat';
+  page: 'tasks' | 'cal' | 'documents' | 'inbox' | 'agents' | 'factory' | 'task' | 'settings' | 'chat';
   document: string | null;
   /** The conversation (its Agents key) a chat page shows on its own, opened from Favorites. */
   chat: string | null;

@@ -1,4 +1,5 @@
 // window.yoji in Electron; a stand-in when the renderer runs in a plain browser (pnpm dev:web).
+import { callPult, pultUrlProblem, PultError } from '../../shared/pultClient';
 import { DEFAULT_SHORTCUT, DEFAULT_THEME, type ConfigState, type NavEvent, type OS, type YojiBridge } from '../../shared/bridge';
 import { isTheme } from '../../shared/theme';
 import { mediaTypeOf } from '../../shared/uploads';
@@ -98,6 +99,35 @@ const web: YojiBridge = {
   signIn: async () => t('shell.web.signIn'),
   finishSignIn: async () => '',
   cancelSignIn: async () => undefined,
+  // FORK: in a plain browser (dev:web) there is no main process: the settings sit in this browser's localStorage and the
+  // call goes from the page, so only a dev stub on this computer can answer. The Electron app never takes this path.
+  pult: {
+    status: async () => {
+      try {
+        const s = JSON.parse(localStorage.getItem('yoji.pult') ?? 'null') as { url: string } | null;
+        return s?.url ? { url: s.url } : null;
+      } catch {
+        return null;
+      }
+    },
+    save: async (url, token) => {
+      const bad = pultUrlProblem(url);
+      if (bad) return bad;
+      if (!token.trim()) return 'Введите токен Пульта';
+      localStorage.setItem('yoji.pult', JSON.stringify({ url: url.trim(), token: token.trim() }));
+      return null;
+    },
+    clear: async () => localStorage.removeItem('yoji.pult'),
+    call: async (tool, args) => {
+      try {
+        const s = JSON.parse(localStorage.getItem('yoji.pult') ?? 'null') as { url: string; token: string } | null;
+        if (!s) return { ok: false, error: 'Пульт не подключён', status: 0 };
+        return { ok: true, value: await callPult(s, tool, args) };
+      } catch (e) {
+        return { ok: false, error: e instanceof Error ? e.message : String(e), status: e instanceof PultError ? e.status : 0 };
+      }
+    },
+  },
   checkServer: async () => ({ ok: false, error: t('shell.web.connect') }),
   setUpDeployment: async () => t('shell.web.connect'),
   deploymentForKey: async () => ({ error: t('shell.web.connect') }),

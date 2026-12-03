@@ -44,6 +44,12 @@ const bridge: YojiBridge = {
   signIn: (input) => ipcRenderer.invoke('auth:signIn', input) as ReturnType<YojiBridge['signIn']>,
   finishSignIn: () => ipcRenderer.invoke('auth:finish') as Promise<string | null>,
   cancelSignIn: () => ipcRenderer.invoke('auth:cancel') as Promise<void>,
+  pult: {
+    status: () => ipcRenderer.invoke('pult:status') as ReturnType<YojiBridge['pult']['status']>,
+    save: (url, token) => ipcRenderer.invoke('pult:save', url, token) as ReturnType<YojiBridge['pult']['save']>,
+    clear: () => ipcRenderer.invoke('pult:clear') as Promise<void>,
+    call: (tool, args) => ipcRenderer.invoke('pult:call', tool, args) as ReturnType<YojiBridge['pult']['call']>,
+  },
   checkServer: (url) => ipcRenderer.invoke('auth:checkServer', url) as ReturnType<YojiBridge['checkServer']>,
   setUpDeployment: (input) => ipcRenderer.invoke('setup:deploy', input) as Promise<string | null>,
   deploymentForKey: (key) => ipcRenderer.invoke('setup:keyDeployment', key) as ReturnType<YojiBridge['deploymentForKey']>,

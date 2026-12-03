@@ -16,6 +16,7 @@ import { liveQuery, setLiveTab, useSplitBeta } from './splitBridge';
 import { Detail } from './Detail';
 import { Inbox } from './Inbox';
 import { Agents, useTabChats } from './Agents';
+import { FactoryAgents } from './factory/FactoryAgents';
 import { Conversation } from './Conversation';
 import { useFavoritesSync } from './favorites';
 import { useFavoriteTabChats } from './FavoritesNav';
@@ -122,7 +123,7 @@ export function App(): ReactElement {
     else if (!id && route.kind === 'task') goBack();
   }, [ui.detail]);
 
-  const page = (ui: UI): ReactElement => ui.page === 'task' ? (conn.ready ? <Detail /> : <section className="view" />) : ui.page === 'inbox' ? <Inbox onOpenSettings={() => openSettings('integrations')} /> : ui.page === 'agents' ? <Agents /> : ui.page === 'chat' ? (ui.chat ? <Conversation key={ui.chat} id={ui.chat} /> : <section className="view" />) : ui.page === 'documents' ? (Documents ? <Documents selectedDocumentId={ui.document} onOpenDocument={openDocument} onDocumentDeleted={() => openTab({ kind: 'documents' })} /> : <section className="view" />) : ui.page === 'settings' ? <Settings /> : ui.page === 'tasks' ? <TasksView loading={!conn.ready} /> : <CalendarView loading={!conn.ready} />;
+  const page = (ui: UI): ReactElement => ui.page === 'task' ? (conn.ready ? <Detail /> : <section className="view" />) : ui.page === 'inbox' ? <Inbox onOpenSettings={() => openSettings('integrations')} /> : ui.page === 'agents' ? <Agents /> : ui.page === 'factory' ? <FactoryAgents /> : ui.page === 'chat' ? (ui.chat ? <Conversation key={ui.chat} id={ui.chat} /> : <section className="view" />) : ui.page === 'documents' ? (Documents ? <Documents selectedDocumentId={ui.document} onOpenDocument={openDocument} onDocumentDeleted={() => openTab({ kind: 'documents' })} /> : <section className="view" />) : ui.page === 'settings' ? <Settings /> : ui.page === 'tasks' ? <TasksView loading={!conn.ready} /> : <CalendarView loading={!conn.ready} />;
 
   if (showsFirstRun(cfg)) return <FirstRun />;
   if (needsSetup(cfg, conn)) return <Setup error={conn.error} />;

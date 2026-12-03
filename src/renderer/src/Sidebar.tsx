@@ -111,6 +111,9 @@ export function Sidebar(): ReactElement {
           <span className="ni-ic">{anyWorking(agents.chats) ? <ThinkingIcon live /> : <GridIcon />}</span><span className="ni-t">{t('tasks.place.agents')}</span>
           {needs ? <span className="n unread" aria-label={t('shell.nav.new', { count: needs })}>{countLabel(needs)}</span> : null}
         </button>
+        <button className={`ni ${ui.page === 'factory' ? 'on' : ''}`} onClick={() => openTab({ kind: 'factory' })}>
+          <span className="ni-ic"><GridIcon /></span><span className="ni-t">Агенты фабрики</span>
+        </button>
         <button className={`ni ${ui.page === 'cal' ? 'on' : ''}`} onClick={() => goPage('cal')}>
           <span className="ni-ic">{I.cal}</span><span className="ni-t">{t('tasks.place.calendar')}</span>
         </button>
