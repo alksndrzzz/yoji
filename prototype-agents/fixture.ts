@@ -99,3 +99,13 @@ export const ru = {
   merge: { asked: 'ждёт Merge', approved: 'вливается', merged: 'влито', refused: 'отклонено' } as Record<string, string>,
 };
 export const ago = (iso: string) => { const m = Math.round((Date.UTC(2026, 11, 4, 9, 0) - Date.parse(iso)) / 60000); return m < 60 ? `${m} мин` : m < 1440 ? `${Math.round(m / 60)} ч` : `${Math.round(m / 1440)} д`; };
+
+// More of the conversation for the other threads (agent_session_read messages).
+threads[1].messages.push(
+  msg('m2a', 'agent:claude', 'Claude', true, 'Беру. Смотрю, как портал принимает файл: пустой файл проходит проверку типа и падает уже при чтении.', 55),
+  msg('m2b', 'agent:claude', 'Claude', true, 'Нашёл: в src/app/api/portal/upload нет проверки на 0 байт. Добавляю её и понятную ошибку на русском, затем тест.', 20));
+threads[2].messages.push(
+  msg('m3a', 'agent:devin', 'Devin', true, j3.result!, 40, j3.pr));
+threads[3].messages.push(
+  msg('m4a', 'agent:opencode', 'OpenCode', true, j4.result!, 95));
+threads[5].messages.push(msg('m6a', 'agent:claude', 'Claude', true, 'Готово и влито.', 300, j6.pr));
